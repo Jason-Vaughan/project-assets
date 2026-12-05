@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T06:10:32Z",
+  "updatedAt": "2026-12-05T06:40:33Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -11,15 +11,27 @@
     "role": "agent",
     "note": "served on demand"
   },
-  "currentModel": null,
-  "currentModels": [],
+  "currentModel": {
+    "name": "GPT-OSS 120B",
+    "size": "64 GB",
+    "precision": "MXFP4",
+    "role": "agent"
+  },
+  "currentModels": [
+    {
+      "name": "GPT-OSS 120B",
+      "size": "64 GB",
+      "precision": "MXFP4",
+      "role": "agent"
+    }
+  ],
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "65 GB",
+      "size": "64 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": false
+      "resident": true
     },
     {
       "name": "Qwen2.5 14B",
@@ -292,8 +304,8 @@
     }
   ],
   "residency24h": {
-    "mostResident": null,
-    "hotSwaps": 0
+    "mostResident": "GPT-OSS 120B",
+    "hotSwaps": 1
   },
   "stack": [
     "Ollama 0.32.13",
@@ -341,17 +353,17 @@
     "plannedDowntimeSeconds": 213275
   },
   "gpu": {
-    "temp": 30,
+    "temp": 45,
     "utilization": 0,
     "powerDraw": 10
   },
   "tokens": {
-    "total": 697358811,
-    "last24h": 0,
-    "last7d": 0
+    "total": 697434945,
+    "last24h": 76134,
+    "last7d": 76134
   },
   "costSaved": {
-    "estimated": 2166.0796,
+    "estimated": 2166.7529,
     "basis": "Estimated cloud cost avoided at Claude Sonnet rates ($3/$15 per MTok); local compute free (see basisDetail)",
     "basisDetail": [
       {
@@ -405,7 +417,7 @@
     ]
   },
   "throughput": {
-    "tokensPerSec": 86.0
+    "tokensPerSec": 95.5
   },
   "sources": {
     "litellm": {
@@ -421,12 +433,12 @@
     "directOllama": {
       "available": true,
       "tokens": {
-        "total": 69008019,
-        "last24h": 0,
-        "last7d": 0
+        "total": 69084153,
+        "last24h": 76134,
+        "last7d": 76134
       },
-      "costSaved": 211.4922,
-      "throughputTokensPerSec": null
+      "costSaved": 212.1655,
+      "throughputTokensPerSec": 105.1
     }
   }
 }
