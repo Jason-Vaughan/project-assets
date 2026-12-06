@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T07:41:17Z",
+  "updatedAt": "2026-12-06T08:11:18Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -11,27 +11,15 @@
     "role": "agent",
     "note": "served on demand"
   },
-  "currentModel": {
-    "name": "GPT-OSS 120B",
-    "size": "64 GB",
-    "precision": "MXFP4",
-    "role": "agent"
-  },
-  "currentModels": [
-    {
-      "name": "GPT-OSS 120B",
-      "size": "64 GB",
-      "precision": "MXFP4",
-      "role": "agent"
-    }
-  ],
+  "currentModel": null,
+  "currentModels": [],
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "64 GB",
+      "size": "65 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": true
+      "resident": false
     },
     {
       "name": "Qwen2.5 14B",
@@ -305,7 +293,7 @@
   ],
   "residency24h": {
     "mostResident": "GPT-OSS 120B",
-    "hotSwaps": 0
+    "hotSwaps": 1
   },
   "stack": [
     "Ollama 0.32.13",
@@ -359,7 +347,7 @@
   },
   "tokens": {
     "total": 697441955,
-    "last24h": 7010,
+    "last24h": 0,
     "last7d": 83144
   },
   "costSaved": {
@@ -434,7 +422,7 @@
       "available": true,
       "tokens": {
         "total": 69091163,
-        "last24h": 7010,
+        "last24h": 0,
         "last7d": 83144
       },
       "costSaved": 212.2139,
