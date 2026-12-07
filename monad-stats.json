@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T04:26:57Z",
+  "updatedAt": "2026-12-07T04:41:58Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -12,21 +12,21 @@
     "note": "served on demand"
   },
   "currentModel": {
-    "name": "Qwen2.5 14B 1M",
-    "size": "12 GB",
-    "precision": "Q6_K",
-    "role": "chat"
+    "name": "GPT-OSS 120B",
+    "size": "64 GB",
+    "precision": "MXFP4",
+    "role": "agent"
   },
   "currentModels": [
     {
-      "name": "Qwen2.5 14B 1M",
-      "size": "12 GB",
-      "precision": "Q6_K",
-      "role": "chat"
+      "name": "GPT-OSS 120B",
+      "size": "64 GB",
+      "precision": "MXFP4",
+      "role": "agent"
     },
     {
       "name": "Qwen2.5 32B",
-      "size": "20 GB",
+      "size": "24 GB",
       "precision": "Q4_K_M",
       "role": "general"
     }
@@ -34,10 +34,10 @@
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "65 GB",
+      "size": "64 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": false
+      "resident": true
     },
     {
       "name": "Qwen2.5 14B",
@@ -51,11 +51,11 @@
       "size": "12 GB",
       "precision": "Q6_K",
       "role": "chat",
-      "resident": true
+      "resident": false
     },
     {
       "name": "Qwen2.5 32B",
-      "size": "20 GB",
+      "size": "24 GB",
       "precision": "Q4_K_M",
       "role": "general",
       "resident": true
@@ -311,7 +311,7 @@
   ],
   "residency24h": {
     "mostResident": "GPT-OSS 120B",
-    "hotSwaps": 2
+    "hotSwaps": 3
   },
   "stack": [
     "Ollama 0.32.13",
@@ -364,12 +364,12 @@
     "powerDraw": 300
   },
   "tokens": {
-    "total": 697503499,
-    "last24h": 61544,
-    "last7d": 144688
+    "total": 698006428,
+    "last24h": 564473,
+    "last7d": 647617
   },
   "costSaved": {
-    "estimated": 2167.2373,
+    "estimated": 2170.0378,
     "basis": "Estimated cloud cost avoided at Claude Sonnet rates ($3/$15 per MTok); local compute free (see basisDetail)",
     "basisDetail": [
       {
@@ -423,7 +423,7 @@
     ]
   },
   "throughput": {
-    "tokensPerSec": 88.8
+    "tokensPerSec": 93.9
   },
   "sources": {
     "litellm": {
@@ -439,12 +439,12 @@
     "directOllama": {
       "available": true,
       "tokens": {
-        "total": 69152707,
-        "last24h": 61544,
-        "last7d": 144688
+        "total": 69655636,
+        "last24h": 564473,
+        "last7d": 647617
       },
-      "costSaved": 212.6499,
-      "throughputTokensPerSec": 91.5
+      "costSaved": 215.4504,
+      "throughputTokensPerSec": 101.8
     }
   }
 }
