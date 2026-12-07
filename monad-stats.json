@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T19:12:21Z",
+  "updatedAt": "2026-12-07T19:27:20Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -12,32 +12,26 @@
     "note": "served on demand"
   },
   "currentModel": {
-    "name": "Qwen2.5 32B",
-    "size": "24 GB",
-    "precision": "Q4_K_M",
-    "role": "general"
+    "name": "GPT-OSS 120B",
+    "size": "64 GB",
+    "precision": "MXFP4",
+    "role": "agent"
   },
   "currentModels": [
     {
-      "name": "Qwen2.5 32B",
-      "size": "24 GB",
-      "precision": "Q4_K_M",
-      "role": "general"
-    },
-    {
-      "name": "Qwen3.6 35B-A3B",
-      "size": "23 GB",
-      "precision": "Q4_K_M",
+      "name": "GPT-OSS 120B",
+      "size": "64 GB",
+      "precision": "MXFP4",
       "role": "agent"
     }
   ],
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "65 GB",
+      "size": "64 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": false
+      "resident": true
     },
     {
       "name": "Qwen2.5 14B",
@@ -55,10 +49,10 @@
     },
     {
       "name": "Qwen2.5 32B",
-      "size": "24 GB",
+      "size": "19 GB",
       "precision": "Q4_K_M",
       "role": "general",
-      "resident": true
+      "resident": false
     },
     {
       "name": "Qwen3 Embedding 0.6B",
@@ -79,7 +73,7 @@
       "size": "23 GB",
       "precision": "Q4_K_M",
       "role": "agent",
-      "resident": true
+      "resident": false
     }
   ],
   "testedModels": [
@@ -310,8 +304,8 @@
     }
   ],
   "residency24h": {
-    "mostResident": "Qwen2.5 32B",
-    "hotSwaps": 5
+    "mostResident": "GPT-OSS 120B",
+    "hotSwaps": 6
   },
   "stack": [
     "Ollama 0.32.13",
@@ -359,17 +353,17 @@
     "plannedDowntimeSeconds": 213275
   },
   "gpu": {
-    "temp": 70,
-    "utilization": 85,
-    "powerDraw": 130
+    "temp": 55,
+    "utilization": 100,
+    "powerDraw": 280
   },
   "tokens": {
-    "total": 698909202,
-    "last24h": 1467247,
-    "last7d": 1550391
+    "total": 699781512,
+    "last24h": 2339557,
+    "last7d": 2422701
   },
   "costSaved": {
-    "estimated": 2173.0628,
+    "estimated": 2175.8949,
     "basis": "Estimated cloud cost avoided at Claude Sonnet rates ($3/$15 per MTok); local compute free (see basisDetail)",
     "basisDetail": [
       {
@@ -423,7 +417,7 @@
     ]
   },
   "throughput": {
-    "tokensPerSec": 81.0
+    "tokensPerSec": 76.0
   },
   "sources": {
     "litellm": {
@@ -439,12 +433,12 @@
     "directOllama": {
       "available": true,
       "tokens": {
-        "total": 70558410,
-        "last24h": 1467247,
-        "last7d": 1550391
+        "total": 71430720,
+        "last24h": 2339557,
+        "last7d": 2422701
       },
-      "costSaved": 218.4754,
-      "throughputTokensPerSec": 75.9
+      "costSaved": 221.3075,
+      "throughputTokensPerSec": 66.1
     }
   }
 }
