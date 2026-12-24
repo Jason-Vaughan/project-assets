@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:55:07Z",
+  "updatedAt": "2026-12-24T21:25:07Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -11,15 +11,27 @@
     "role": "agent",
     "note": "served on demand"
   },
-  "currentModel": null,
-  "currentModels": [],
+  "currentModel": {
+    "name": "GPT-OSS 120B",
+    "size": "64 GB",
+    "precision": "MXFP4",
+    "role": "agent"
+  },
+  "currentModels": [
+    {
+      "name": "GPT-OSS 120B",
+      "size": "64 GB",
+      "precision": "MXFP4",
+      "role": "agent"
+    }
+  ],
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "65 GB",
+      "size": "64 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": false
+      "resident": true
     },
     {
       "name": "Qwen2.5 14B",
@@ -292,8 +304,8 @@
     }
   ],
   "residency24h": {
-    "mostResident": null,
-    "hotSwaps": 0
+    "mostResident": "GPT-OSS 120B",
+    "hotSwaps": 1
   },
   "stack": [
     "Ollama 0.32.13",
@@ -346,12 +358,12 @@
     "powerDraw": 10
   },
   "tokens": {
-    "total": 699794761,
-    "last24h": 0,
-    "last7d": 0
+    "total": 699886137,
+    "last24h": 91376,
+    "last7d": 91376
   },
   "costSaved": {
-    "estimated": 2175.9573,
+    "estimated": 2176.2632,
     "basis": "Estimated cloud cost avoided at Claude Sonnet rates ($3/$15 per MTok); local compute free (see basisDetail)",
     "basisDetail": [
       {
@@ -405,18 +417,18 @@
     ]
   },
   "throughput": {
-    "tokensPerSec": 86.0
+    "tokensPerSec": 91.8
   },
   "sources": {
     "litellm": {
       "available": true,
       "tokens": {
-        "total": 628350792,
-        "last24h": 0,
-        "last7d": 0
+        "total": 628442168,
+        "last24h": 91376,
+        "last7d": 91376
       },
-      "costSaved": 1954.5874,
-      "throughputTokensPerSec": 86.0
+      "costSaved": 1954.8933,
+      "throughputTokensPerSec": 91.8
     },
     "directOllama": {
       "available": true,
