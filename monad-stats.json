@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:11:25Z",
+  "updatedAt": "2026-12-26T23:24:29Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -12,12 +12,18 @@
     "note": "served on demand"
   },
   "currentModel": {
-    "name": "Qwen2.5 14B 1M",
-    "size": "17 GB",
-    "precision": "Q6_K",
-    "role": "chat"
+    "name": "GPT-OSS 120B",
+    "size": "64 GB",
+    "precision": "MXFP4",
+    "role": "agent"
   },
   "currentModels": [
+    {
+      "name": "GPT-OSS 120B",
+      "size": "64 GB",
+      "precision": "MXFP4",
+      "role": "agent"
+    },
     {
       "name": "Qwen2.5 14B 1M",
       "size": "17 GB",
@@ -28,10 +34,10 @@
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
-      "size": "65 GB",
+      "size": "64 GB",
       "precision": "MXFP4",
       "role": "agent",
-      "resident": false
+      "resident": true
     },
     {
       "name": "Qwen2.5 14B",
@@ -305,7 +311,7 @@
   ],
   "residency24h": {
     "mostResident": "Qwen2.5 14B 1M",
-    "hotSwaps": 2
+    "hotSwaps": 3
   },
   "stack": [
     "Ollama 0.32.13",
@@ -315,8 +321,8 @@
     "NVIDIA driver 595.99.02"
   ],
   "uptime": {
-    "daysOnline": 4,
-    "lastReboot": "2026-12-22T20:41:18Z",
+    "daysOnline": 0,
+    "lastReboot": "2026-12-26T23:22:20Z",
     "trackedSince": "2026-05-15T15:08:00Z",
     "plannedOutages": [
       {
@@ -353,7 +359,7 @@
     "plannedDowntimeSeconds": 213275
   },
   "gpu": {
-    "temp": 30,
+    "temp": 35,
     "utilization": 0,
     "powerDraw": 10
   },
