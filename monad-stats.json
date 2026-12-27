@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T17:43:45Z",
+  "updatedAt": "2026-12-27T17:54:11Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -93,6 +93,16 @@
       "evaluated": "2026-09-05"
     },
     {
+      "name": "DeBERTa v3 Base SQuAD2",
+      "size": "735 MB",
+      "precision": "FP32",
+      "role": "reader",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it declined 109 of 110 questions that had no answer, and answered 288 of 345 others correctly. The finished system still struggles with questions worded very differently from the notes. CC BY 4.0 licence.",
+      "outcome": "adopted",
+      "verdict": "Reads a passage and quotes the answer, or declines when it is not there. The most reliable of three readers tested.",
+      "evaluated": "2026-12-27"
+    },
+    {
       "name": "DeepSeek V4 Flash",
       "size": "97 GB",
       "precision": "UD-Q2_K_XL",
@@ -134,6 +144,16 @@
       "evaluated": "2026-09-05"
     },
     {
+      "name": "GTE Reranker ModernBERT",
+      "size": "598 MB",
+      "precision": "FP32",
+      "role": "reranker",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. With everything else in the system the same, it answered 318 of 345 development questions correctly, against 275 with the MiniLM reranker. The system was built around this model, which may favour it. Apache 2.0 licence.",
+      "outcome": "adopted",
+      "verdict": "Ranks which passages best fit a question. Chosen for our memory benchmark entry over the multilingual MiniLM reranker.",
+      "evaluated": "2026-12-27"
+    },
+    {
       "name": "Gemma4 26B",
       "size": "17 GB",
       "precision": "Q4_K_M",
@@ -172,6 +192,16 @@
       "evaluated": "2026-09-05"
     },
     {
+      "name": "MiniLM Uncased SQuAD2",
+      "size": "133 MB",
+      "precision": "FP32",
+      "role": "reader",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 282 of 345 development questions correctly, close to the 288 of the reader we chose, but declined only 56 of 110 that had no answer. CC BY 4.0 licence.",
+      "outcome": "superseded",
+      "verdict": "Tiny, and nearly as accurate when an answer exists. Too willing to answer when the notes do not contain one.",
+      "evaluated": "2026-12-27"
+    },
+    {
       "name": "Mistral Medium 3.5 128B",
       "size": "80 GB",
       "precision": "Q4_K_M",
@@ -181,6 +211,16 @@
       "outcome": "superseded",
       "verdict": "Correct, with clean tool calls, but a tenth the agent tier's speed and it must run alone on the card.",
       "evaluated": "2026-09-16"
+    },
+    {
+      "name": "Multilingual E5 Base",
+      "size": "1.1 GB",
+      "precision": "FP32",
+      "role": "embedding",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. Used in every version we compared, so it was not measured against another search model. In the finished system, average top-five recall was 0.97 on 20 unseen sets of notes. MIT licence.",
+      "outcome": "adopted",
+      "verdict": "Finds the notes worth reading. Chosen as the search step of our memory benchmark entry, and it also runs on a CPU.",
+      "evaluated": "2026-12-27"
     },
     {
       "name": "Muse Glimmer 30B",
@@ -307,6 +347,26 @@
       "outcome": "rejected",
       "verdict": "A preview of Alibaba's next architecture, and 120 GB in its smallest real build. It does not fit.",
       "evaluated": "2026-09-06"
+    },
+    {
+      "name": "RoBERTa Base SQuAD2",
+      "size": "496 MB",
+      "precision": "FP32",
+      "role": "reader",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 265 of 345 development questions correctly, against 288 for DeBERTa, and declined 101 of 110 that had no answer. CC BY 4.0 licence.",
+      "outcome": "superseded",
+      "verdict": "Declines well when the answer is missing, but got fewer questions right than the DeBERTa reader chosen instead.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "mMiniLMv2 L12 Reranker",
+      "size": "471 MB",
+      "precision": "FP32",
+      "role": "reranker",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In the later system it answered 275 of 345 development questions correctly, against 318 with the GTE reranker, and it declined more questions it could have answered. The system was built around the GTE model, which may favour it. Apache 2.0 licence.",
+      "outcome": "superseded",
+      "verdict": "A compact multilingual reranker. Used in our first version, then replaced when a stronger one answered more questions.",
+      "evaluated": "2026-12-27"
     }
   ],
   "residency24h": {
