@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:39:17Z",
+  "updatedAt": "2026-12-27T21:03:35Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -84,15 +84,6 @@
   ],
   "testedModels": [
     {
-      "name": "Command R+",
-      "size": "59 GB",
-      "precision": "Q4_0",
-      "role": "rag",
-      "outcome": "rejected",
-      "verdict": "An excellent retrieval model, but CC-BY-NC licensing rules it out of commercial serving. Not carried forward.",
-      "evaluated": "2026-09-05"
-    },
-    {
       "name": "DeBERTa v3 Base SQuAD2",
       "size": "735 MB",
       "precision": "FP32",
@@ -101,6 +92,77 @@
       "outcome": "adopted",
       "verdict": "Reads a passage and quotes the answer, or declines when it is not there. The most reliable of three readers tested.",
       "evaluated": "2026-12-27"
+    },
+    {
+      "name": "GTE Reranker ModernBERT",
+      "size": "598 MB",
+      "precision": "FP32",
+      "role": "reranker",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. With everything else in the system the same, it answered 318 of 345 development questions correctly, against 275 with the MiniLM reranker. The system was built around this model, which may favour it. Apache 2.0 licence.",
+      "outcome": "adopted",
+      "verdict": "Ranks which passages best fit a question. Chosen for our memory benchmark entry over the multilingual MiniLM reranker.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "MiniLM Uncased SQuAD2",
+      "size": "133 MB",
+      "precision": "FP32",
+      "role": "reader",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 282 of 345 development questions correctly, close to the 288 of the reader we chose, but declined only 56 of 110 that had no answer. CC BY 4.0 licence.",
+      "outcome": "superseded",
+      "verdict": "Tiny, and nearly as accurate when an answer exists. Too willing to answer when the notes do not contain one.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "Multilingual E5 Base",
+      "size": "1.1 GB",
+      "precision": "FP32",
+      "role": "embedding",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. Used in every version we compared, so it was not measured against another search model. In the finished system, average top-five recall was 0.97 on 20 unseen sets of notes. MIT licence.",
+      "outcome": "adopted",
+      "verdict": "Finds the notes worth reading. Chosen as the search step of our memory benchmark entry, and it also runs on a CPU.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "RoBERTa Base SQuAD2",
+      "size": "496 MB",
+      "precision": "FP32",
+      "role": "reader",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 265 of 345 development questions correctly, against 288 for DeBERTa, and declined 101 of 110 that had no answer. CC BY 4.0 licence.",
+      "outcome": "superseded",
+      "verdict": "Declines well when the answer is missing, but got fewer questions right than the DeBERTa reader chosen instead.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "mMiniLMv2 L12 Reranker",
+      "size": "471 MB",
+      "precision": "FP32",
+      "role": "reranker",
+      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In the later system it answered 275 of 345 development questions correctly, against 318 with the GTE reranker, and it declined more questions it could have answered. The system was built around the GTE model, which may favour it. Apache 2.0 licence.",
+      "outcome": "superseded",
+      "verdict": "A compact multilingual reranker. Used in our first version, then replaced when a stronger one answered more questions.",
+      "evaluated": "2026-12-27"
+    },
+    {
+      "name": "Mistral Medium 3.5 128B",
+      "size": "80 GB",
+      "precision": "Q4_K_M",
+      "role": "general",
+      "notes": "Surfaced by the Agent Arena watch (#157). A 127.7B dense model, so every parameter is active per token, and it fits fully on the GPU only as the sole resident: 79,974 MiB loaded at 49K context, 10.6 s cold load, evicting both warm tiers. Scored 6/8 then 8/8 on the hard set at the model's own endpoint; both first-run misses answered correctly on re-sample, so they read as run-to-run variance. Three of three tool-call probes correct, including declining a call when none was needed. Median 12.5 tok/s across the two runs, against roughly 123 for gpt-oss:120b, which is the tier it would displace. Not adopted: the agent fleet depends on gpt-oss:120b and qwen2.5:32b staying available, and a model that must evict both to answer cannot serve beside them. The Ollama build's embedded system prompt names a different model (Mistral-Small-4-119B-2603), and the artifact carries no licence text; the model card states a modified MIT licence with a revenue threshold. Weights removed after measurement.",
+      "evalTokPerSec": 12.5,
+      "outcome": "superseded",
+      "verdict": "Correct, with clean tool calls, but a tenth the agent tier's speed and it must run alone on the card.",
+      "evaluated": "2026-09-16"
+    },
+    {
+      "name": "Qwen3 Embedding 0.6B",
+      "size": "639 MB",
+      "precision": "Q8_0",
+      "role": "embedding",
+      "notes": "Added for a memory-backed assistant that requests dimensions=1024 on every OpenAI-style embeddings call. 1024 is the model's native width, so the field is a no-op here; verified end to end on Ollama 0.32.13.",
+      "outcome": "adopted",
+      "verdict": "The box's first embedding model: native 1024-dim vectors for retrieval, small enough to sit beside chat.",
+      "evaluated": "2026-09-16"
     },
     {
       "name": "DeepSeek V4 Flash",
@@ -121,6 +183,91 @@
       "outcome": "rejected",
       "verdict": "1.7 trillion parameters: its smallest quantization needs about nine times this machine's memory.",
       "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Laguna XS 2.1",
+      "size": "20 GB",
+      "precision": "Q4_K_M",
+      "role": "code",
+      "notes": "The most interesting model in the sweep and the closest call. Thirty-three billion parameters with three active, a genuinely permissive licence, correct tool calling, and the fastest generation of any model measured on the coding tasks. It was not adopted because the role it would fill is already filled: the code tier went to a model that scored the same and answers in a sixth of the time. Sampled four times, it answered between seven and eight of the eight tasks correctly, failing a different one each time \u2014 which says the task set cannot separate models at this level rather than saying anything about the model. Worth revisiting when there is a role for it. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
+      "evalTokPerSec": 247.0,
+      "outcome": "superseded",
+      "verdict": "A purpose-built coding agent in twenty gigabytes, and the fastest generator tested. Held back by having no vacant role.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Muse Glimmer 30B",
+      "size": "18 GB",
+      "precision": "Q4_K_M",
+      "role": "agent",
+      "notes": "The efficiency result of the sweep: it answered all eight of the harder tasks correctly in roughly a quarter of the footprint of the agent tier it would have to displace, and it calls tools correctly. It was not adopted because displacing the agent tier needs evidence this evaluation cannot produce \u2014 the agent tier is chosen for multi-step tool use, and nothing here measures more than a single tool call and a single reply. Apache 2.0. A strong candidate the day that evidence exists. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
+      "evalTokPerSec": 67.3,
+      "outcome": "superseded",
+      "verdict": "Answers every task correctly in eighteen gigabytes, a quarter of the tier it would displace. No vacant tier for it.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Nemotron 3.5 Lightning 30B-A3B",
+      "size": "25 GB",
+      "precision": "Q4_K_M",
+      "role": "agent",
+      "notes": "Generated faster than anything else tested while answering all eight tasks correctly, in twenty-five gigabytes, with correct tool calling and a permissive licence. Not adopted for the same reason as the others: the tiers it would fit are occupied, and the multi-step evidence that would justify displacing the agent tier does not exist yet. One practical trap worth recording for anyone who pulls this model: the build whose name suggests NVIDIA hardware is in fact an Apple-only build and refuses to load on this machine. The ordinary quantized build is the one that runs. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
+      "evalTokPerSec": 258.5,
+      "outcome": "superseded",
+      "verdict": "The fastest model measured on this machine, and correct on every task. Not adopted for want of a role.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Qwen2.5-Coder 32B",
+      "size": "65 GB",
+      "precision": "FP16",
+      "role": "code",
+      "notes": "Served as the code tier for three months and was retired on measurement rather than age. It answered seven of the harder eight tasks correctly, which is respectable, but it generated at roughly a tenth the speed of its replacement while occupying fourteen more gigabytes. The decisive finding was tool calling: asked to use a tool, it writes the tool call out as ordinary message text instead of returning it in the structured field, so nothing downstream can act on it. That rules it out of agent work regardless of how well it writes code. Kept in this log because a full-precision build remains a useful reference point for what quantization costs.",
+      "evalTokPerSec": 13.7,
+      "outcome": "superseded",
+      "verdict": "Full-precision and thorough, but the slowest model here and unable to call a tool. Replaced by Qwen3-Coder-Next.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Qwen3-Coder-Next 80B-A3B",
+      "size": "51 GB",
+      "precision": "Q4_K_M",
+      "role": "code",
+      "notes": "Replaces Qwen2.5-Coder 32B as the code tier, and wins on every axis that could be measured: it answered all eight of the harder tasks correctly across two runs where the model it replaces answered seven, it generates about eleven times faster, and it is fourteen gigabytes smaller. It also calls tools correctly, which the outgoing coder does not do at all \u2014 that model emits the tool call as ordinary message text, so it cannot participate in an agent loop. A mixture-of-experts design is what buys the speed: eighty billion parameters are stored but only about three billion do work on any given token. Apache 2.0, and that was read out of the shipped artifact rather than taken from a model card \u2014 201 lines of the plain Apache text, no research or non-commercial clause. Worth doing per-model in this family: a sibling released weeks earlier carries a bespoke community licence instead, so the family name is not a licence. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
+      "evalTokPerSec": 151.5,
+      "outcome": "adopted",
+      "verdict": "The new code tier: eighty billion parameters with three active, answering eleven times faster than the outgoing model.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Qwen3.8 27B",
+      "size": "17 GB",
+      "precision": "Q4_K_M",
+      "role": "general",
+      "notes": "The smallest model tested and it still answered all eight of the harder tasks correctly, with working tool calling and Apache 2.0 terms. A dense model rather than a mixture of experts, which makes it slower per token than the sparse candidates but simpler to reason about. Not adopted because the general and chat tiers are already served and nothing measured here argues for replacing them. The natural first candidate if a small, permissively licensed tier is ever wanted. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
+      "evalTokPerSec": 64.3,
+      "outcome": "superseded",
+      "verdict": "Correct on every task in the smallest footprint of the whole sweep, with a fully permissive licence. No role to fill.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Qwen3.8 Flash-Next 125B-A6B",
+      "size": "120 GB",
+      "precision": "Q4_K_M",
+      "role": "general",
+      "notes": "Framed by its authors as an architecture preview rather than a flagship, and the smallest genuine build is 120 GB against 95.6 GiB of usable VRAM, so it does not fit at any published quantization. Its licence is the Qwen Community licence rather than the Apache terms the 27B sibling carries, which is a distinction worth keeping straight across models sharing a family name. Worth revisiting only if a substantially smaller quantization appears.",
+      "outcome": "rejected",
+      "verdict": "A preview of Alibaba's next architecture, and 120 GB in its smallest real build. It does not fit.",
+      "evaluated": "2026-09-06"
+    },
+    {
+      "name": "Command R+",
+      "size": "59 GB",
+      "precision": "Q4_0",
+      "role": "rag",
+      "outcome": "rejected",
+      "verdict": "An excellent retrieval model, but CC-BY-NC licensing rules it out of commercial serving. Not carried forward.",
+      "evaluated": "2026-09-05"
     },
     {
       "name": "GLM-5.2",
@@ -144,16 +291,6 @@
       "evaluated": "2026-09-05"
     },
     {
-      "name": "GTE Reranker ModernBERT",
-      "size": "598 MB",
-      "precision": "FP32",
-      "role": "reranker",
-      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. With everything else in the system the same, it answered 318 of 345 development questions correctly, against 275 with the MiniLM reranker. The system was built around this model, which may favour it. Apache 2.0 licence.",
-      "outcome": "adopted",
-      "verdict": "Ranks which passages best fit a question. Chosen for our memory benchmark entry over the multilingual MiniLM reranker.",
-      "evaluated": "2026-12-27"
-    },
-    {
       "name": "Gemma4 26B",
       "size": "17 GB",
       "precision": "Q4_K_M",
@@ -172,17 +309,6 @@
       "evaluated": "2026-09-05"
     },
     {
-      "name": "Laguna XS 2.1",
-      "size": "20 GB",
-      "precision": "Q4_K_M",
-      "role": "code",
-      "notes": "The most interesting model in the sweep and the closest call. Thirty-three billion parameters with three active, a genuinely permissive licence, correct tool calling, and the fastest generation of any model measured on the coding tasks. It was not adopted because the role it would fill is already filled: the code tier went to a model that scored the same and answers in a sixth of the time. Sampled four times, it answered between seven and eight of the eight tasks correctly, failing a different one each time \u2014 which says the task set cannot separate models at this level rather than saying anything about the model. Worth revisiting when there is a role for it. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
-      "evalTokPerSec": 247.0,
-      "outcome": "superseded",
-      "verdict": "A purpose-built coding agent in twenty gigabytes, and the fastest generator tested. Held back by having no vacant role.",
-      "evaluated": "2026-09-06"
-    },
-    {
       "name": "Llama 3.3 70B",
       "size": "74 GB",
       "precision": "Q8_0",
@@ -190,59 +316,6 @@
       "outcome": "superseded",
       "verdict": "Strong reasoning, but 74 GB is a whole warm tier's worth of room. Superseded on value for the space it takes.",
       "evaluated": "2026-09-05"
-    },
-    {
-      "name": "MiniLM Uncased SQuAD2",
-      "size": "133 MB",
-      "precision": "FP32",
-      "role": "reader",
-      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 282 of 345 development questions correctly, close to the 288 of the reader we chose, but declined only 56 of 110 that had no answer. CC BY 4.0 licence.",
-      "outcome": "superseded",
-      "verdict": "Tiny, and nearly as accurate when an answer exists. Too willing to answer when the notes do not contain one.",
-      "evaluated": "2026-12-27"
-    },
-    {
-      "name": "Mistral Medium 3.5 128B",
-      "size": "80 GB",
-      "precision": "Q4_K_M",
-      "role": "general",
-      "notes": "Surfaced by the Agent Arena watch (#157). A 127.7B dense model, so every parameter is active per token, and it fits fully on the GPU only as the sole resident: 79,974 MiB loaded at 49K context, 10.6 s cold load, evicting both warm tiers. Scored 6/8 then 8/8 on the hard set at the model's own endpoint; both first-run misses answered correctly on re-sample, so they read as run-to-run variance. Three of three tool-call probes correct, including declining a call when none was needed. Median 12.5 tok/s across the two runs, against roughly 123 for gpt-oss:120b, which is the tier it would displace. Not adopted: the agent fleet depends on gpt-oss:120b and qwen2.5:32b staying available, and a model that must evict both to answer cannot serve beside them. The Ollama build's embedded system prompt names a different model (Mistral-Small-4-119B-2603), and the artifact carries no licence text; the model card states a modified MIT licence with a revenue threshold. Weights removed after measurement.",
-      "evalTokPerSec": 12.5,
-      "outcome": "superseded",
-      "verdict": "Correct, with clean tool calls, but a tenth the agent tier's speed and it must run alone on the card.",
-      "evaluated": "2026-09-16"
-    },
-    {
-      "name": "Multilingual E5 Base",
-      "size": "1.1 GB",
-      "precision": "FP32",
-      "role": "embedding",
-      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. Used in every version we compared, so it was not measured against another search model. In the finished system, average top-five recall was 0.97 on 20 unseen sets of notes. MIT licence.",
-      "outcome": "adopted",
-      "verdict": "Finds the notes worth reading. Chosen as the search step of our memory benchmark entry, and it also runs on a CPU.",
-      "evaluated": "2026-12-27"
-    },
-    {
-      "name": "Muse Glimmer 30B",
-      "size": "18 GB",
-      "precision": "Q4_K_M",
-      "role": "agent",
-      "notes": "The efficiency result of the sweep: it answered all eight of the harder tasks correctly in roughly a quarter of the footprint of the agent tier it would have to displace, and it calls tools correctly. It was not adopted because displacing the agent tier needs evidence this evaluation cannot produce \u2014 the agent tier is chosen for multi-step tool use, and nothing here measures more than a single tool call and a single reply. Apache 2.0. A strong candidate the day that evidence exists. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
-      "evalTokPerSec": 67.3,
-      "outcome": "superseded",
-      "verdict": "Answers every task correctly in eighteen gigabytes, a quarter of the tier it would displace. No vacant tier for it.",
-      "evaluated": "2026-09-06"
-    },
-    {
-      "name": "Nemotron 3.5 Lightning 30B-A3B",
-      "size": "25 GB",
-      "precision": "Q4_K_M",
-      "role": "agent",
-      "notes": "Generated faster than anything else tested while answering all eight tasks correctly, in twenty-five gigabytes, with correct tool calling and a permissive licence. Not adopted for the same reason as the others: the tiers it would fit are occupied, and the multi-step evidence that would justify displacing the agent tier does not exist yet. One practical trap worth recording for anyone who pulls this model: the build whose name suggests NVIDIA hardware is in fact an Apple-only build and refuses to load on this machine. The ordinary quantized build is the one that runs. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
-      "evalTokPerSec": 258.5,
-      "outcome": "superseded",
-      "verdict": "The fastest model measured on this machine, and correct on every task. Not adopted for want of a role.",
-      "evaluated": "2026-09-06"
     },
     {
       "name": "Qwen2.5 14B",
@@ -285,38 +358,6 @@
       "evaluated": "2026-09-05"
     },
     {
-      "name": "Qwen2.5-Coder 32B",
-      "size": "65 GB",
-      "precision": "FP16",
-      "role": "code",
-      "notes": "Served as the code tier for three months and was retired on measurement rather than age. It answered seven of the harder eight tasks correctly, which is respectable, but it generated at roughly a tenth the speed of its replacement while occupying fourteen more gigabytes. The decisive finding was tool calling: asked to use a tool, it writes the tool call out as ordinary message text instead of returning it in the structured field, so nothing downstream can act on it. That rules it out of agent work regardless of how well it writes code. Kept in this log because a full-precision build remains a useful reference point for what quantization costs.",
-      "evalTokPerSec": 13.7,
-      "outcome": "superseded",
-      "verdict": "Full-precision and thorough, but the slowest model here and unable to call a tool. Replaced by Qwen3-Coder-Next.",
-      "evaluated": "2026-09-06"
-    },
-    {
-      "name": "Qwen3 Embedding 0.6B",
-      "size": "639 MB",
-      "precision": "Q8_0",
-      "role": "embedding",
-      "notes": "Added for a memory-backed assistant that requests dimensions=1024 on every OpenAI-style embeddings call. 1024 is the model's native width, so the field is a no-op here; verified end to end on Ollama 0.32.13.",
-      "outcome": "adopted",
-      "verdict": "The box's first embedding model: native 1024-dim vectors for retrieval, small enough to sit beside chat.",
-      "evaluated": "2026-09-16"
-    },
-    {
-      "name": "Qwen3-Coder-Next 80B-A3B",
-      "size": "51 GB",
-      "precision": "Q4_K_M",
-      "role": "code",
-      "notes": "Replaces Qwen2.5-Coder 32B as the code tier, and wins on every axis that could be measured: it answered all eight of the harder tasks correctly across two runs where the model it replaces answered seven, it generates about eleven times faster, and it is fourteen gigabytes smaller. It also calls tools correctly, which the outgoing coder does not do at all \u2014 that model emits the tool call as ordinary message text, so it cannot participate in an agent loop. A mixture-of-experts design is what buys the speed: eighty billion parameters are stored but only about three billion do work on any given token. Apache 2.0, and that was read out of the shipped artifact rather than taken from a model card \u2014 201 lines of the plain Apache text, no research or non-commercial clause. Worth doing per-model in this family: a sibling released weeks earlier carries a bespoke community licence instead, so the family name is not a licence. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
-      "evalTokPerSec": 151.5,
-      "outcome": "adopted",
-      "verdict": "The new code tier: eighty billion parameters with three active, answering eleven times faster than the outgoing model.",
-      "evaluated": "2026-09-06"
-    },
-    {
       "name": "Qwen3.6 35B-A3B",
       "size": "23 GB",
       "precision": "Q4_K_M",
@@ -326,47 +367,6 @@
       "outcome": "adopted",
       "verdict": "Fastest generator here \u2014 212 tok/s from 23 GB \u2014 and the slowest to answer, until thinking is switched off.",
       "evaluated": "2026-09-05"
-    },
-    {
-      "name": "Qwen3.8 27B",
-      "size": "17 GB",
-      "precision": "Q4_K_M",
-      "role": "general",
-      "notes": "The smallest model tested and it still answered all eight of the harder tasks correctly, with working tool calling and Apache 2.0 terms. A dense model rather than a mixture of experts, which makes it slower per token than the sparse candidates but simpler to reason about. Not adopted because the general and chat tiers are already served and nothing measured here argues for replacing them. The natural first candidate if a small, permissively licensed tier is ever wanted. Throughput measured end-to-end against the model's own endpoint on the harder eight-task set, which is a different measurement from the figures recorded in September for the models already in service \u2014 those went through the gateway on the lighter set. Compare these six candidates with each other, not against the older column: these were measured on Ollama 0.32.13 and the older figures on 0.30.11, and the engine changed a sampling default between the two, which moves a rate on its own.",
-      "evalTokPerSec": 64.3,
-      "outcome": "superseded",
-      "verdict": "Correct on every task in the smallest footprint of the whole sweep, with a fully permissive licence. No role to fill.",
-      "evaluated": "2026-09-06"
-    },
-    {
-      "name": "Qwen3.8 Flash-Next 125B-A6B",
-      "size": "120 GB",
-      "precision": "Q4_K_M",
-      "role": "general",
-      "notes": "Framed by its authors as an architecture preview rather than a flagship, and the smallest genuine build is 120 GB against 95.6 GiB of usable VRAM, so it does not fit at any published quantization. Its licence is the Qwen Community licence rather than the Apache terms the 27B sibling carries, which is a distinction worth keeping straight across models sharing a family name. Worth revisiting only if a substantially smaller quantization appears.",
-      "outcome": "rejected",
-      "verdict": "A preview of Alibaba's next architecture, and 120 GB in its smallest real build. It does not fit.",
-      "evaluated": "2026-09-06"
-    },
-    {
-      "name": "RoBERTa Base SQuAD2",
-      "size": "496 MB",
-      "precision": "FP32",
-      "role": "reader",
-      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In an early version of the system it answered 265 of 345 development questions correctly, against 288 for DeBERTa, and declined 101 of 110 that had no answer. CC BY 4.0 licence.",
-      "outcome": "superseded",
-      "verdict": "Declines well when the answer is missing, but got fewer questions right than the DeBERTa reader chosen instead.",
-      "evaluated": "2026-12-27"
-    },
-    {
-      "name": "mMiniLMv2 L12 Reranker",
-      "size": "471 MB",
-      "precision": "FP32",
-      "role": "reranker",
-      "notes": "Tested for memory-bench, a public benchmark of note-based memory systems whose notes are all synthetic. In the later system it answered 275 of 345 development questions correctly, against 318 with the GTE reranker, and it declined more questions it could have answered. The system was built around the GTE model, which may favour it. Apache 2.0 licence.",
-      "outcome": "superseded",
-      "verdict": "A compact multilingual reranker. Used in our first version, then replaced when a stronger one answered more questions.",
-      "evaluated": "2026-12-27"
     }
   ],
   "residency24h": {
