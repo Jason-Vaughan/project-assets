@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:19:06Z",
+  "updatedAt": "2026-12-28T15:34:06Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -11,20 +11,8 @@
     "role": "agent",
     "note": "served on demand"
   },
-  "currentModel": {
-    "name": "Qwen3.6 35B-A3B",
-    "size": "23 GB",
-    "precision": "Q4_K_M",
-    "role": "agent"
-  },
-  "currentModels": [
-    {
-      "name": "Qwen3.6 35B-A3B",
-      "size": "23 GB",
-      "precision": "Q4_K_M",
-      "role": "agent"
-    }
-  ],
+  "currentModel": null,
+  "currentModels": [],
   "availableModels": [
     {
       "name": "GPT-OSS 120B",
@@ -73,7 +61,7 @@
       "size": "23 GB",
       "precision": "Q4_K_M",
       "role": "agent",
-      "resident": true
+      "resident": false
     }
   ],
   "testedModels": [
