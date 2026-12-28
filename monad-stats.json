@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:48:58Z",
+  "updatedAt": "2026-12-28T11:03:59Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -12,18 +12,12 @@
     "note": "served on demand"
   },
   "currentModel": {
-    "name": "Qwen2.5 32B",
-    "size": "24 GB",
+    "name": "Qwen3.6 35B-A3B",
+    "size": "23 GB",
     "precision": "Q4_K_M",
-    "role": "general"
+    "role": "agent"
   },
   "currentModels": [
-    {
-      "name": "Qwen2.5 32B",
-      "size": "24 GB",
-      "precision": "Q4_K_M",
-      "role": "general"
-    },
     {
       "name": "Qwen3.6 35B-A3B",
       "size": "23 GB",
@@ -55,10 +49,10 @@
     },
     {
       "name": "Qwen2.5 32B",
-      "size": "24 GB",
+      "size": "19 GB",
       "precision": "Q4_K_M",
       "role": "general",
-      "resident": true
+      "resident": false
     },
     {
       "name": "Qwen3 Embedding 0.6B",
@@ -371,7 +365,7 @@
   ],
   "residency24h": {
     "mostResident": "Qwen2.5 32B",
-    "hotSwaps": 1
+    "hotSwaps": 2
   },
   "stack": [
     "Ollama 0.32.13",
