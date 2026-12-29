@@ -16,7 +16,8 @@ exclude:
   - rentalclaw-bunker       # archive/storage
   - volta-stats             # telemetry sink — 1,735 `stats: <ts>` bot commits, auto-pushed hourly by Volta
   - volta-bunker            # archive/storage — OpenClaw workspace continuity backups
-  - notse-releases          # release artifacts (DMGs); source is the private Notse repo (would double-count)
+  - tangleglass-releases    # installers only; the source is the private TangleGlass repo (would double-count)
+  - tangleglass-old-releases # older installers
 
 # Forks are skipped by default. Add repo names here to track despite being a fork.
 includeForks: []
@@ -27,12 +28,12 @@ slugs:
   OnDeck-V9: ondeck
 
 # Release tags shown as version chips on the portfolio. INDEPENDENT of the
-# `exclude` list above: notse-releases is excluded from stats (release artifacts
+# `exclude` list above: tangleglass-releases is excluded from stats (release artifacts
 # only) but its latest STABLE release (releases/latest — no drafts/pre-releases)
-# is the Notse version shown on the site. slug -> owner/repo. Written to
+# is the TangleGlass version shown on the site. slug -> owner/repo. Written to
 # _collect-meta.json under `versions`, the single source the portfolio reads.
 versions:
-  notse: Jason-Vaughan/notse-releases
+  tangleglass: Jason-Vaughan/tangleglass-releases
   scrapegoat: Jason-Vaughan/ScrapeGoat
   clawbridge: Jason-Vaughan/ClawBridge
   tangleclaw: Jason-Vaughan/TangleClaw

@@ -367,16 +367,16 @@ async function main() {
 
   // Latest release tags for the version chips shown on the portfolio. Fetched
   // INDEPENDENTLY of the per-repo stats loop above, so it works even for repos
-  // in the stats `exclude` list — e.g. notse-releases is excluded from stats
-  // (release artifacts only) but its tag is the Notse version shown on the site.
+  // in the stats `exclude` list — e.g. tangleglass-releases is excluded from stats
+  // (release artifacts only) but its tag is the TangleGlass version shown on the site.
   // releases/latest returns the latest STABLE release (no drafts/pre-releases),
-  // so an unpublished 0.5.20-rc never shows. slug -> tag string (or null).
+  // so an unpublished 0.7.0-rc never shows. slug -> tag string (or null).
   if (!onlyRepo && cfg.versions) {
     console.log(`\n=== fetching release tags + download assets ===`);
     const token = process.env.STATS_COLLECTOR_TOKEN || process.env.GITHUB_TOKEN;
     meta.versions = {};
     meta.downloads = {}; // slug -> [{ name, url, size, contentType }] for releases
-                         // with downloadable assets (e.g. notse's .dmg + .exe).
+                         // with downloadable assets (e.g. TangleGlass's .dmg + .exe).
                          // The portfolio categorizes by filename (.dmg → Mac, etc.).
     for (const [slug, fullName] of Object.entries(cfg.versions)) {
       try {

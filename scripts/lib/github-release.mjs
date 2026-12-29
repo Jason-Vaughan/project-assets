@@ -4,8 +4,8 @@
  * Uses the REST `releases/latest` endpoint, which by design returns the most
  * recent release that is NOT a draft and NOT a pre-release — i.e. the latest
  * STABLE version. So an rc/beta published as a pre-release is correctly ignored
- * (we advertise stable versions publicly; e.g. notse-releases → v0.5.20, not an
- * unpublished 0.5.21-rc).
+ * (we advertise stable versions publicly; e.g. tangleglass-releases → v0.6.0, not an
+ * unpublished 0.7.0-rc).
  *
  * Auth: pass the collector PAT to read private repos and avoid the shared
  * 60/hr unauthenticated budget. Public repos work without a token, so the call
