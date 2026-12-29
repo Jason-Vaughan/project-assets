@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { fetchLatestRelease, fetchLatestReleaseInfo } from './github-release.mjs';
 
-const REPO = 'Jason-Vaughan/notse-releases';
+const REPO = 'Jason-Vaughan/tangleglass-releases';
 const TOKEN = 'fake-token';
 
 let originalFetch;
@@ -48,7 +48,7 @@ function textResponse(text, { status = 500 } = {}) {
 
 describe('fetchLatestRelease', () => {
   test('returns the tag_name of the latest stable release', async () => {
-    stubFetch([jsonResponse({ tag_name: 'v0.5.19', name: 'Notse 0.5.19' })]);
+    stubFetch([jsonResponse({ tag_name: 'v0.5.19', name: 'TangleGlass 0.5.19' })]);
     const result = await fetchLatestRelease(REPO, TOKEN);
     assert.equal(result, 'v0.5.19');
   });
@@ -107,15 +107,15 @@ describe('fetchLatestReleaseInfo', () => {
     stubFetch([jsonResponse({
       tag_name: 'v0.5.20',
       assets: [
-        { name: 'Notse-0.5.20-arm64.dmg', browser_download_url: 'https://x/d.dmg', size: 1000, content_type: 'application/octet-stream' },
-        { name: 'NotseHelper-Setup-0.5.20.exe', browser_download_url: 'https://x/h.exe', size: 200, content_type: 'application/x-msdownload' },
+        { name: 'TangleGlass-0.5.20-arm64.dmg', browser_download_url: 'https://x/d.dmg', size: 1000, content_type: 'application/octet-stream' },
+        { name: 'TangleGlassHelper-Setup-0.5.20.exe', browser_download_url: 'https://x/h.exe', size: 200, content_type: 'application/x-msdownload' },
       ],
     })]);
     const info = await fetchLatestReleaseInfo(REPO, TOKEN);
     assert.equal(info.tag, 'v0.5.20');
     assert.equal(info.assets.length, 2);
-    assert.deepEqual(info.assets[0], { name: 'Notse-0.5.20-arm64.dmg', url: 'https://x/d.dmg', size: 1000, contentType: 'application/octet-stream' });
-    assert.equal(info.assets[1].name, 'NotseHelper-Setup-0.5.20.exe');
+    assert.deepEqual(info.assets[0], { name: 'TangleGlass-0.5.20-arm64.dmg', url: 'https://x/d.dmg', size: 1000, contentType: 'application/octet-stream' });
+    assert.equal(info.assets[1].name, 'TangleGlassHelper-Setup-0.5.20.exe');
   });
 
   test('returns an empty assets array when the release has none', async () => {
