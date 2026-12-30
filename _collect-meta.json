@@ -1,8 +1,8 @@
 {
-  "runStartedAt": "2026-12-29T10:29:53.373Z",
+  "runStartedAt": "2026-12-30T07:39:31.646Z",
   "owner": "Jason-Vaughan",
   "discoveredCount": 57,
-  "eligibleCount": 44,
+  "eligibleCount": 45,
   "projects": {
     "tangleclaw": {
       "ok": true,
@@ -11,10 +11,10 @@
       "source": "git",
       "private": false,
       "stats": {
-        "loc": 1148673,
+        "loc": 1148906,
         "tests": 42159,
         "testFiles": 1116,
-        "commits": 7402,
+        "commits": 7408,
         "contributors": 6,
         "firstCommit": "2026-03-11",
         "engines": 4,
@@ -31,49 +31,49 @@
           "count": 1360
         },
         "linesRefactored": {
-          "count": 265411
+          "count": 265436
         },
         "linesAuthored": {
-          "count": 1412742
+          "count": 1413000
         },
         "prs": {
-          "merged": 2205
+          "merged": 2208
         },
         "repo": "Jason-Vaughan/TangleClaw",
         "branch": "main",
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:30:44.081Z"
+        "updatedAt": "2026-12-30T07:40:19.263Z"
       }
     },
-    "notse": {
+    "tangleglass": {
       "ok": true,
-      "repo": "Jason-Vaughan/Notse",
+      "repo": "Jason-Vaughan/TangleGlass",
       "branch": "main",
       "source": "git",
       "private": true,
       "stats": {
-        "loc": 45085,
-        "tests": 1336,
-        "testFiles": 64,
-        "commits": 269,
+        "loc": 47420,
+        "tests": 1432,
+        "testFiles": 69,
+        "commits": 271,
         "contributors": 2,
         "firstCommit": "2026-03-07",
         "languages": [
           {
             "name": "TypeScript",
-            "bytes": 784241,
+            "bytes": 829644,
             "percent": 42
           },
           {
             "name": "Python",
-            "bytes": 553874,
+            "bytes": 595020,
             "percent": 30
           },
           {
             "name": "HTML",
-            "bytes": 438502,
+            "bytes": 458572,
             "percent": 23
           }
         ],
@@ -81,20 +81,20 @@
           "count": 50
         },
         "linesRefactored": {
-          "count": 6484
+          "count": 7034
         },
         "linesAuthored": {
-          "count": 51445
+          "count": 54330
         },
         "prs": {
-          "merged": 143
+          "merged": 145
         },
-        "repo": "Jason-Vaughan/Notse",
+        "repo": "Jason-Vaughan/TangleGlass",
         "branch": "main",
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:30:47.051Z"
+        "updatedAt": "2026-12-30T07:40:21.495Z"
       }
     },
     "tangleglass-releases": {
@@ -107,7 +107,7 @@
         "loc": 26,
         "tests": 0,
         "testFiles": 0,
-        "commits": 5,
+        "commits": 14,
         "contributors": 1,
         "firstCommit": "2026-12-28",
         "languages": [],
@@ -128,7 +128,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:30:48.102Z"
+        "updatedAt": "2026-12-30T07:40:22.145Z"
       }
     },
     "jason-vaughan": {
@@ -141,7 +141,7 @@
         "loc": 31,
         "tests": 0,
         "testFiles": 0,
-        "commits": 333,
+        "commits": 338,
         "contributors": 3,
         "firstCommit": "2026-09-23",
         "languages": [],
@@ -149,10 +149,10 @@
           "count": 2
         },
         "linesRefactored": {
-          "count": 1097
+          "count": 1113
         },
         "linesAuthored": {
-          "count": 1128
+          "count": 1144
         },
         "prs": {
           "merged": 0
@@ -162,7 +162,52 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:30:49.894Z"
+        "updatedAt": "2026-12-30T07:40:23.388Z"
+      }
+    },
+    "tangleark": {
+      "ok": true,
+      "repo": "Jason-Vaughan/TangleArk",
+      "branch": "main",
+      "source": "git",
+      "private": false,
+      "stats": {
+        "loc": 56271,
+        "tests": 1150,
+        "testFiles": 28,
+        "commits": 74,
+        "contributors": 2,
+        "firstCommit": "2026-12-09",
+        "languages": [
+          {
+            "name": "Python",
+            "bytes": 1959006,
+            "percent": 91
+          },
+          {
+            "name": "HTML",
+            "bytes": 157066,
+            "percent": 7
+          }
+        ],
+        "fixes": {
+          "count": 19
+        },
+        "linesRefactored": {
+          "count": 4994
+        },
+        "linesAuthored": {
+          "count": 61265
+        },
+        "prs": {
+          "merged": 72
+        },
+        "repo": "Jason-Vaughan/TangleArk",
+        "branch": "main",
+        "source": "git",
+        "private": false,
+        "archived": false,
+        "updatedAt": "2026-12-30T07:40:24.971Z"
       }
     },
     "jasonvaughan.com": {
@@ -175,9 +220,21 @@
         "loc": 24773,
         "tests": 92,
         "testFiles": 16,
-        "commits": 622,
+        "commits": 623,
         "contributors": 4,
         "firstCommit": "2025-10-01",
+        "languages": [
+          {
+            "name": "JavaScript",
+            "bytes": 603867,
+            "percent": 85
+          },
+          {
+            "name": "HTML",
+            "bytes": 100381,
+            "percent": 14
+          }
+        ],
         "fixes": {
           "count": 106
         },
@@ -195,7 +252,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:36.143Z"
+        "updatedAt": "2026-12-30T07:40:49.852Z"
       }
     },
     "tangleclaw-website": {
@@ -205,10 +262,10 @@
       "source": "git",
       "private": false,
       "stats": {
-        "loc": 10940,
+        "loc": 11028,
         "tests": 0,
         "testFiles": 0,
-        "commits": 54,
+        "commits": 56,
         "contributors": 2,
         "firstCommit": "2026-09-19",
         "languages": [
@@ -235,62 +292,57 @@
           "count": 2616
         },
         "linesAuthored": {
-          "count": 13556
+          "count": 13644
         },
         "prs": {
-          "merged": 6
+          "merged": 7
         },
         "repo": "Jason-Vaughan/TangleClaw-Website",
         "branch": "main",
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:38.027Z"
+        "updatedAt": "2026-12-30T07:40:51.971Z"
       }
     },
-    "tangleark": {
+    "licensing-workers": {
       "ok": true,
-      "repo": "Jason-Vaughan/TangleArk",
+      "repo": "Jason-Vaughan/licensing-workers",
       "branch": "main",
       "source": "git",
-      "private": false,
+      "private": true,
       "stats": {
-        "loc": 49151,
-        "tests": 983,
-        "testFiles": 25,
-        "commits": 54,
+        "loc": 873,
+        "tests": 19,
+        "testFiles": 1,
+        "commits": 15,
         "contributors": 2,
-        "firstCommit": "2026-12-09",
+        "firstCommit": "2026-05-05",
         "languages": [
           {
-            "name": "Python",
-            "bytes": 1697277,
-            "percent": 90
-          },
-          {
-            "name": "HTML",
-            "bytes": 156505,
-            "percent": 8
+            "name": "JavaScript",
+            "bytes": 35918,
+            "percent": 100
           }
         ],
         "fixes": {
-          "count": 19
+          "count": 1
         },
         "linesRefactored": {
-          "count": 4669
+          "count": 496
         },
         "linesAuthored": {
-          "count": 53820
+          "count": 1369
         },
         "prs": {
-          "merged": 52
+          "merged": 2
         },
-        "repo": "Jason-Vaughan/TangleArk",
+        "repo": "Jason-Vaughan/licensing-workers",
         "branch": "main",
         "source": "git",
-        "private": false,
+        "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:39.768Z"
+        "updatedAt": "2026-12-30T07:40:52.895Z"
       }
     },
     "zig": {
@@ -335,47 +387,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:41.103Z"
-      }
-    },
-    "licensing-workers": {
-      "ok": true,
-      "repo": "Jason-Vaughan/licensing-workers",
-      "branch": "main",
-      "source": "git",
-      "private": true,
-      "stats": {
-        "loc": 791,
-        "tests": 14,
-        "testFiles": 1,
-        "commits": 11,
-        "contributors": 2,
-        "firstCommit": "2026-05-05",
-        "languages": [
-          {
-            "name": "JavaScript",
-            "bytes": 31256,
-            "percent": 100
-          }
-        ],
-        "fixes": {
-          "count": 1
-        },
-        "linesRefactored": {
-          "count": 473
-        },
-        "linesAuthored": {
-          "count": 1264
-        },
-        "prs": {
-          "merged": 1
-        },
-        "repo": "Jason-Vaughan/licensing-workers",
-        "branch": "main",
-        "source": "git",
-        "private": true,
-        "archived": false,
-        "updatedAt": "2026-12-29T10:31:42.298Z"
+        "updatedAt": "2026-12-30T07:40:54.177Z"
       }
     },
     "tangleark-internal": {
@@ -420,7 +432,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:43.945Z"
+        "updatedAt": "2026-12-30T07:40:55.518Z"
       }
     },
     "monad-1": {
@@ -460,7 +472,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:45.656Z"
+        "updatedAt": "2026-12-30T07:40:57.263Z"
       }
     },
     "whitepapers": {
@@ -505,7 +517,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:31:47.636Z"
+        "updatedAt": "2026-12-30T07:40:59.016Z"
       }
     },
     "tilt": {
@@ -546,7 +558,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:08.237Z"
+        "updatedAt": "2026-12-30T07:41:15.640Z"
       }
     },
     "casajirafa-website": {
@@ -586,7 +598,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:27.418Z"
+        "updatedAt": "2026-12-30T07:41:26.775Z"
       }
     },
     "pv-ai-guidebook": {
@@ -631,7 +643,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:30.915Z"
+        "updatedAt": "2026-12-30T07:41:30.718Z"
       }
     },
     "pr-watcher": {
@@ -671,7 +683,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:32.379Z"
+        "updatedAt": "2026-12-30T07:41:31.746Z"
       }
     },
     "rentalclaw-project": {
@@ -726,7 +738,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:34.690Z"
+        "updatedAt": "2026-12-30T07:41:33.776Z"
       }
     },
     "medusa": {
@@ -771,7 +783,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:37.213Z"
+        "updatedAt": "2026-12-30T07:41:35.207Z"
       }
     },
     "hdmijester": {
@@ -816,7 +828,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:38.112Z"
+        "updatedAt": "2026-12-30T07:41:35.986Z"
       }
     },
     "tanglevision": {
@@ -861,7 +873,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:39.735Z"
+        "updatedAt": "2026-12-30T07:41:37.693Z"
       }
     },
     "tangleweb": {
@@ -901,7 +913,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:40.807Z"
+        "updatedAt": "2026-12-30T07:41:38.765Z"
       }
     },
     "tanglebrain": {
@@ -946,7 +958,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:42.682Z"
+        "updatedAt": "2026-12-30T07:41:40.497Z"
       }
     },
     "ariadne": {
@@ -996,7 +1008,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:44.122Z"
+        "updatedAt": "2026-12-30T07:41:41.693Z"
       }
     },
     "tangleclaw-evidence": {
@@ -1041,7 +1053,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:44.938Z"
+        "updatedAt": "2026-12-30T07:41:42.575Z"
       }
     },
     "founder-milestone-ledger": {
@@ -1075,7 +1087,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:45.824Z"
+        "updatedAt": "2026-12-30T07:41:43.484Z"
       }
     },
     "openclaw-google-oauth": {
@@ -1115,7 +1127,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:46.755Z"
+        "updatedAt": "2026-12-30T07:41:44.321Z"
       }
     },
     "uci": {
@@ -1155,7 +1167,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:48.028Z"
+        "updatedAt": "2026-12-30T07:41:45.597Z"
       }
     },
     "tilt-claw": {
@@ -1195,7 +1207,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:49.245Z"
+        "updatedAt": "2026-12-30T07:41:46.838Z"
       }
     },
     "openclaw-genesis": {
@@ -1229,7 +1241,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:50.415Z"
+        "updatedAt": "2026-12-30T07:41:47.901Z"
       }
     },
     "ai-governance": {
@@ -1263,7 +1275,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:51.262Z"
+        "updatedAt": "2026-12-30T07:41:48.962Z"
       }
     },
     ".github": {
@@ -1297,7 +1309,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:51.991Z"
+        "updatedAt": "2026-12-30T07:41:49.635Z"
       }
     },
     "scrapegoat": {
@@ -1342,7 +1354,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:52.783Z"
+        "updatedAt": "2026-12-30T07:41:50.497Z"
       }
     },
     "prawductsteward": {
@@ -1387,7 +1399,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:54.017Z"
+        "updatedAt": "2026-12-30T07:41:52.306Z"
       }
     },
     "volta": {
@@ -1427,7 +1439,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:54.984Z"
+        "updatedAt": "2026-12-30T07:41:53.372Z"
       }
     },
     "clawbridge": {
@@ -1467,7 +1479,41 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:55.959Z"
+        "updatedAt": "2026-12-30T07:41:54.400Z"
+      }
+    },
+    "tangleglass-old-releases": {
+      "ok": true,
+      "repo": "Jason-Vaughan/tangleglass-old-releases",
+      "branch": "main",
+      "source": "git",
+      "private": true,
+      "stats": {
+        "loc": 291,
+        "tests": 0,
+        "testFiles": 0,
+        "commits": 12,
+        "contributors": 2,
+        "firstCommit": "2026-05-03",
+        "languages": [],
+        "fixes": {
+          "count": 0
+        },
+        "linesRefactored": {
+          "count": 13
+        },
+        "linesAuthored": {
+          "count": 304
+        },
+        "prs": {
+          "merged": 2
+        },
+        "repo": "Jason-Vaughan/tangleglass-old-releases",
+        "branch": "main",
+        "source": "git",
+        "private": true,
+        "archived": false,
+        "updatedAt": "2026-12-30T07:41:55.551Z"
       }
     },
     "openclaw-ebay-research": {
@@ -1507,7 +1553,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:56.814Z"
+        "updatedAt": "2026-12-30T07:41:56.494Z"
       }
     },
     "openclaw-ebay-seller": {
@@ -1547,7 +1593,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:57.995Z"
+        "updatedAt": "2026-12-30T07:41:57.882Z"
       }
     },
     "kobold": {
@@ -1581,7 +1627,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:32:59.707Z"
+        "updatedAt": "2026-12-30T07:41:59.574Z"
       }
     },
     "porthub": {
@@ -1626,7 +1672,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:33:01.844Z"
+        "updatedAt": "2026-12-30T07:42:01.059Z"
       }
     },
     "ondeck": {
@@ -1676,7 +1722,7 @@
         "source": "git",
         "private": true,
         "archived": false,
-        "updatedAt": "2026-12-29T10:33:04.522Z"
+        "updatedAt": "2026-12-30T07:42:03.814Z"
       }
     },
     "refuctor": {
@@ -1721,7 +1767,7 @@
         "source": "git",
         "private": false,
         "archived": true,
-        "updatedAt": "2026-12-29T10:33:08.672Z"
+        "updatedAt": "2026-12-30T07:42:06.843Z"
       }
     },
     "tilt-showcase": {
@@ -1755,7 +1801,7 @@
         "source": "git",
         "private": false,
         "archived": false,
-        "updatedAt": "2026-12-29T10:33:09.373Z"
+        "updatedAt": "2026-12-30T07:42:07.558Z"
       }
     },
     "clits": {
@@ -1800,7 +1846,7 @@
         "source": "git",
         "private": false,
         "archived": true,
-        "updatedAt": "2026-12-29T10:33:10.293Z"
+        "updatedAt": "2026-12-30T07:42:08.580Z"
       }
     },
     "cierre-sensei": {
@@ -1816,7 +1862,7 @@
         "commits": 94,
         "contributors": 1,
         "firstCommit": "2024-09-01",
-        "updatedAt": "2026-12-29T10:33:11.038Z",
+        "updatedAt": "2026-12-30T07:42:09.612Z",
         "repo": "Jason-Vaughan/cierre-sensei",
         "branch": null,
         "source": "remote",
@@ -1827,18 +1873,18 @@
     }
   },
   "aggregateTokens": {
-    "total": 255104724386,
+    "total": 257375973439,
     "verified": 0,
-    "agent": 244677855248,
+    "agent": 246949075349,
     "manual": 10416899866,
-    "prorated": 9969272,
+    "prorated": 9998224,
     "breakdown": {
-      "anthropic": 181967704976,
-      "openai": 32617849491,
-      "copilot": 9969272,
+      "anthropic": 182351691885,
+      "openai": 33677854050,
+      "copilot": 9998224,
       "cursor": 7016899866,
       "gemini": 305000000,
-      "antigravity": 33187300781
+      "antigravity": 34014529414
     },
     "sources": {
       "copilot": "manual+prorated",
@@ -1855,86 +1901,86 @@
     "agentMeta": {
       "anthropic": {
         "byMachine": {
-          "cursatory": 178907704976,
+          "cursatory": 179291691885,
           "habitat": 0
         },
-        "fetchedAt": "2026-12-29T07:31:00Z"
+        "fetchedAt": "2026-12-30T07:31:10Z"
       },
       "openai": {
         "byMachine": {
-          "cursatory": 32582849491,
+          "cursatory": 33642854050,
           "habitat": 0
         },
-        "fetchedAt": "2026-12-29T07:31:00Z"
+        "fetchedAt": "2026-12-30T07:31:10Z"
       },
       "gemini": {
         "source": "gemini-cli local telemetry",
-        "fetchedAt": "2026-12-29T07:31:00Z"
+        "fetchedAt": "2026-12-30T07:31:10Z"
       },
       "antigravity": {
         "source": "antigravity-cli local SQLite gen_metadata",
-        "fetchedAt": "2026-12-29T07:31:00Z"
+        "fetchedAt": "2026-12-30T07:31:10Z"
       }
     },
-    "fetchedAt": "2026-12-29T10:33:11.703Z"
+    "fetchedAt": "2026-12-30T07:42:10.247Z"
   },
   "versions": {
     "notse": "v0.5.20",
     "scrapegoat": null,
     "clawbridge": "v2.0.1",
-    "tangleclaw": "v6.9.0",
+    "tangleclaw": "v6.9.1",
     "tanglebrain": "v0.25.0"
   },
   "downloads": {
     "notse": [
       {
         "name": "Notse-0.5.20-arm64.dmg",
-        "url": "https://github.com/Jason-Vaughan/notse-releases/releases/download/v0.5.20/Notse-0.5.20-arm64.dmg",
+        "url": "https://github.com/Jason-Vaughan/tangleglass-old-releases/releases/download/v0.5.20/Notse-0.5.20-arm64.dmg",
         "size": 198937204,
         "contentType": "application/x-apple-diskimage"
       },
       {
         "name": "NotseHelper-Setup-0.5.20.exe",
-        "url": "https://github.com/Jason-Vaughan/notse-releases/releases/download/v0.5.20/NotseHelper-Setup-0.5.20.exe",
+        "url": "https://github.com/Jason-Vaughan/tangleglass-old-releases/releases/download/v0.5.20/NotseHelper-Setup-0.5.20.exe",
         "size": 16824032,
         "contentType": "application/x-msdownload"
       }
     ]
   },
   "aggregateContributions": {
-    "total": 23105,
-    "currentYear": 21060,
+    "total": 23195,
+    "currentYear": 21150,
     "breakdown": {
       "2025": 2045,
-      "2026": 21060
+      "2026": 21150
     }
   },
   "aggregateFixes": {
     "count": 2297
   },
   "aggregatePRs": {
-    "merged": 3647
+    "merged": 3676
   },
   "aggregateRefactored": {
-    "count": 1047541
+    "count": 1048493
   },
   "aggregateAuthored": {
-    "count": 3301113
+    "count": 3312214
   },
   "aggregateDeltas": {
     "windowDays": 7,
-    "fromSha": "822b36b3747373e09807b1314a7b0f0360cca8de",
-    "loc": 165195,
-    "commits": 1149,
-    "tests": 4550,
-    "fixes": 190,
-    "prs": 310,
-    "refactored": 30775,
-    "authored": 195704,
-    "projects": 2,
-    "tokens": 24597581258,
-    "contributions": 1954
+    "fromSha": "5f1ab11363b8350629e786777e4222f4a727c9f4",
+    "loc": 164976,
+    "commits": 1136,
+    "tests": 4447,
+    "fixes": 146,
+    "prs": 328,
+    "refactored": 30099,
+    "authored": 194809,
+    "projects": 3,
+    "tokens": 23990923979,
+    "contributions": 1966
   },
-  "runFinishedAt": "2026-12-29T10:33:15.253Z",
-  "okCount": 44
+  "runFinishedAt": "2026-12-30T07:42:13.802Z",
+  "okCount": 45
 }
