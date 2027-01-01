@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:36:57Z",
+  "updatedAt": "2027-01-01T08:51:57Z",
   "hardware": {
     "gpu": "NVIDIA RTX PRO 6000 Blackwell",
     "vram": "96 GiB",
@@ -418,12 +418,12 @@
     "powerDraw": 10
   },
   "tokens": {
-    "total": 700107962,
-    "last24h": 50097,
-    "last7d": 221825
+    "total": 700134391,
+    "last24h": 76526,
+    "last7d": 248254
   },
   "costSaved": {
-    "estimated": 2176.9725,
+    "estimated": 2177.0552,
     "basis": "Estimated cloud cost avoided at Claude Sonnet rates ($3/$15 per MTok); local compute free (see basisDetail)",
     "basisDetail": [
       {
@@ -477,18 +477,18 @@
     ]
   },
   "throughput": {
-    "tokensPerSec": 90.2
+    "tokensPerSec": 89.8
   },
   "sources": {
     "litellm": {
       "available": true,
       "tokens": {
-        "total": 628663993,
-        "last24h": 50097,
-        "last7d": 221825
+        "total": 628690422,
+        "last24h": 76526,
+        "last7d": 248254
       },
-      "costSaved": 1955.6026,
-      "throughputTokensPerSec": 90.2
+      "costSaved": 1955.6853,
+      "throughputTokensPerSec": 89.8
     },
     "directOllama": {
       "available": true,
